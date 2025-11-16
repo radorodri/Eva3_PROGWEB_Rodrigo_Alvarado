@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Menú principal{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column align-items-center justify-content-center menu-container">
+    <div class="mb-4 text-center">
+        <h1>Menu principal</h1>
+        <p>Selecciona un ejercicio</p>
+    </div>
+
+    <a href="{{ url_for('ejercicio1') }}" class="btn-main mb-3">
+        Ejercicio 1
+    </a>
+
+    <a href="{{ url_for('ejercicio2') }}" class="btn-main">
+        Ejercicio 2
+    </a>
+</div>
+{% endblock %}

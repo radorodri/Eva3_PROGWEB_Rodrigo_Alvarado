@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Ejercicio 2{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4 text-center">Ejercicio 2</h2>
+        <h3 class="card-title mb-4 text-center">Formulario de Nombres</h3>
+
+        <form method="post">
+          <div class="mb-3">
+            <label for="nombre1" class="form-label">Nombre 1:</label>
+            <input type="text" class="form-control" id="nombre1" name="nombre1"
+                   required value="{{ form_data.get('nombre1', '') }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="nombre2" class="form-label">Nombre 2:</label>
+            <input type="text" class="form-control" id="nombre2" name="nombre2"
+                   required value="{{ form_data.get('nombre2', '') }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="nombre3" class="form-label">Nombre 3:</label>
+            <input type="text" class="form-control" id="nombre3" name="nombre3"
+                   required value="{{ form_data.get('nombre3', '') }}">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+
+        {% if nombre_maximo %}
+          <div class="mt-3">
+            <p>El nombre con mas caracteres es : {{ nombre_maximo }}</p>
+            <p>El nombre tiene : {{ cantidad }} caracteres</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
